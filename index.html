@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>PC Remote</title>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">Connecting...</span>
+        <span class="ping-badge" id="pingBadge"></span>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Remote modes">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="touchpad">Mouse</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="keyboard">Keyboard</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="settings">Settings</button>
+      </nav>
+    </header>
+
+    <!-- Quick Keyboard Bar (always accessible above touchpad) -->
+    <section class="quick-kb" aria-label="Quick typing bar">
+      <div class="input-row">
+        <input
+          id="kbInput"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Type on PC..."
+          aria-label="Type text to send to PC"
+        >
+        <button type="button" class="icon-btn" id="backspaceBtn" aria-label="Backspace">⌫</button>
+        <button type="button" class="icon-btn primary" id="enterBtn" aria-label="Enter">↵</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: MOUSE TOUCHPAD -->
+    <main class="tab-panel active" id="panel-touchpad" role="tabpanel">
+      <div class="pad-container">
+        <div id="touchpad" class="touchpad" role="application" aria-label="Mouse touchpad">
+          <div class="touch-ripple" id="touchRipple"></div>
+          <div class="pad-hint">
+            <p class="hint-title">Trackpad</p>
+            <p>1 finger: move &amp; tap click</p>
+            <p>Double tap: double click</p>
+            <p>2 fingers: scroll &amp; right-click</p>
+          </div>
+          <div class="pad-toolbar">
+            <button type="button" class="pill-btn" id="dragLockBtn" aria-pressed="false">Drag Lock</button>
+          </div>
+        </div>
+
+        <div id="scrollStrip" class="scroll-strip" aria-label="Vertical scroll strip">
+          <span>▲</span>
+          <span class="scroll-label">SCROLL</span>
+          <span>▼</span>
+        </div>
+      </div>
+
+      <div class="mouse-buttons">
+        <button type="button" class="mouse-btn" id="leftBtn">Left</button>
+        <button type="button" class="mouse-btn mid" id="middleBtn" aria-label="Middle click">Mid</button>
+        <button type="button" class="mouse-btn" id="rightBtn">Right</button>
+      </div>
+    </main>
+
+    <!-- TAB 2: FULL KEYBOARD & SHORTCUTS -->
+    <section class="tab-panel" id="panel-keyboard" role="tabpanel" hidden>
+      <div class="kb-panel">
+        <div class="kb-section">
+          <h3>Modifiers (Tap to toggle)</h3>
+          <div class="key-grid cols-4">
+            <button type="button" class="key-btn mod" data-mod="ctrl" aria-pressed="false">Ctrl</button>
+            <button type="button" class="key-btn mod" data-mod="alt" aria-pressed="false">Alt</button>
+            <button type="button" class="key-btn mod" data-mod="shift" aria-pressed="false">Shift</button>
+            <button type="button" class="key-btn mod" data-mod="win" aria-pressed="false">Win</button>
+          </div>
+        </div>
+
+        <div class="kb-section">
+          <h3>Quick Shortcuts</h3>
+          <div class="key-grid cols-3">
+            <button type="button" class="key-btn" data-combo="ctrl+c">Copy</button>
+            <button type="button" class="key-btn" data-combo="ctrl+v">Paste</button>
+            <button type="button" class="key-btn" data-combo="ctrl+x">Cut</button>
+            <button type="button" class="key-btn" data-combo="ctrl+z">Undo</button>
+            <button type="button" class="key-btn" data-combo="ctrl+a">Select All</button>
+            <button type="button" class="key-btn" data-combo="alt+tab">Alt + Tab</button>
+            <button type="button" class="key-btn" data-combo="alt+f4">Close App</button>
+            <button type="button" class="key-btn" data-combo="win+d">Desktop</button>
+            <button type="button" class="key-btn" data-combo="ctrl+shift+esc">Task Mgr</button>
+          </div>
+        </div>
+
+        <div class="kb-section">
+          <h3>Navigation &amp; System</h3>
+          <div class="key-grid cols-4">
+            <button type="button" class="key-btn" data-key="esc">Esc</button>
+            <button type="button" class="key-btn" data-key="tab">Tab</button>
+            <button type="button" class="key-btn" data-key="space">Space</button>
+            <button type="button" class="key-btn" data-key="delete">Del</button>
+            <button type="button" class="key-btn" data-key="home">Home</button>
+            <button type="button" class="key-btn" data-key="up">▲</button>
+            <button type="button" class="key-btn" data-key="end">End</button>
+            <button type="button" class="key-btn" data-key="page_up">PgUp</button>
+            <button type="button" class="key-btn" data-key="left">◀</button>
+            <button type="button" class="key-btn" data-key="down">▼</button>
+            <button type="button" class="key-btn" data-key="right">▶</button>
+            <button type="button" class="key-btn" data-key="page_down">PgDn</button>
+          </div>
+        </div>
+
+        <div class="kb-section">
+          <h3>Function Keys</h3>
+          <div class="key-grid cols-6">
+            <button type="button" class="key-btn" data-key="f1">F1</button>
+            <button type="button" class="key-btn" data-key="f2">F2</button>
+            <button type="button" class="key-btn" data-key="f3">F3</button>
+            <button type="button" class="key-btn" data-key="f4">F4</button>
+            <button type="button" class="key-btn" data-key="f5">F5</button>
+            <button type="button" class="key-btn" data-key="f6">F6</button>
+            <button type="button" class="key-btn" data-key="f7">F7</button>
+            <button type="button" class="key-btn" data-key="f8">F8</button>
+            <button type="button" class="key-btn" data-key="f9">F9</button>
+            <button type="button" class="key-btn" data-key="f10">F10</button>
+            <button type="button" class="key-btn" data-key="f11">F11</button>
+            <button type="button" class="key-btn" data-key="f12">F12</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SETTINGS -->
+    <section class="tab-panel" id="panel-settings" role="tabpanel" hidden>
+      <div class="settings-panel">
+        <div class="setting-card">
+          <div class="setting-header">
+            <label for="speedRange">Pointer Sensitivity</label>
+            <span id="speedVal">1.6x</span>
+          </div>
+          <input id="speedRange" type="range" min="0.5" max="4.0" step="0.1" value="1.6">
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-header">
+            <label for="scrollRange">Scroll Sensitivity</label>
+            <span id="scrollVal">1.0x</span>
+          </div>
+          <input id="scrollRange" type="range" min="0.4" max="3.0" step="0.1" value="1.0">
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-header">
+            <label for="humanSpeedRange">Human Typing Delay</label>
+            <span id="humanSpeedVal">85 ms</span>
+          </div>
+          <input id="humanSpeedRange" type="range" min="35" max="180" step="5" value="85">
+        </div>
+
+        <div class="setting-card row">
+          <span>Natural Scrolling</span>
+          <input id="naturalScroll" type="checkbox">
+        </div>
+
+        <div class="setting-card row">
+          <span>Haptic Vibration</span>
+          <input id="hapticToggle" type="checkbox" checked>
+        </div>
+
+        <div class="setting-card">
+          <label for="tokenInput">Pairing Token</label>
+          <div class="input-row">
+            <input id="tokenInput" type="text" placeholder="Enter token from PC" autocomplete="off">
+            <button type="button" class="icon-btn primary" id="saveTokenBtn">Connect</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

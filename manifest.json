@@ -1,0 +1,18 @@
+{
+  "name": "PC Remote",
+  "short_name": "PC Remote",
+  "description": "Wi-Fi Mouse Trackpad and Keyboard Remote for PC",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1117",
+  "theme_color": "#0f1117",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
